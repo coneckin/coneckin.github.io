@@ -3,97 +3,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Coneckin - Login WiFi Kampus Satu Ketukan</title>
-    <meta name="description" content="Aplikasi Android untuk login WiFi kampus secara otomatis. Simpan akun sekali, login satu ketukan tanpa mengetik ulang.">
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Coneckin — Aplikasi Android native Kotlin untuk login portal WiFi kampus dengan satu ketukan.">
+    <title>Coneckin — Login WiFi Kampus Satu Ketukan</title>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-
-<!-- Hero -->
-<header class="hero">
-    <div class="container">
-        <h1>Coneckin</h1>
-        <p class="lead">Login WiFi kampus dengan satu ketukan.<br>Simpan username dan password sekali, lalu pindah ruangan tanpa mengetik ulang.</p>
-        <div class="btn-group" id="btn-group">
-            <a class="btn primary" id="download-btn" href="https://github.com/coneckin/coneckin/releases/latest/download/coneckin.apk">
-                ⬇ Download APK
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="#beranda">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>Coneckin</span>
             </a>
-            <a class="btn secondary" id="all-releases-btn" href="https://github.com/coneckin/coneckin/releases">
-                Semua Rilis
-            </a>
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="#portal">Portal</a>
+                <a href="#instalasi">Instalasi</a>
+                <a href="#penggunaan">Panduan</a>
+                <a href="#keamanan">Keamanan</a>
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Ganti tema tampilan" title="Ganti tema">
+                    Tema
+                </button>
+            </nav>
         </div>
-        <p class="muted" id="version-info">Membutuhkan Android 10 atau lebih baru.</p>
-    </div>
-</header>
+    </header>
 
-<!-- Panduan Instalasi -->
-<section class="container" id="instalasi">
-    <h2>📲 Cara Instalasi</h2>
-    <div class="card">
-        <ol>
-            <li>Unduh <code>coneckin.apk</code> dengan tombol <strong>Download APK</strong> di atas.</li>
-            <li>Buka file yang diunduh. Jika diminta, izinkan <em>Install dari sumber tidak dikenal</em> untuk browser atau pengelola file Anda.</li>
-            <li>Jika muncul peringatan Play Protect, pilih <em>Install saja</em>. Aplikasi ini dibagikan di luar Play Store.</li>
-            <li>Ketuk <strong>Install</strong>, lalu buka Coneckin.</li>
-        </ol>
-    </div>
-</section>
+    <main id="beranda" class="container">
+        <div id="announcement-banner" class="banner hidden" role="status" aria-live="polite">
+            <strong class="banner-title">Pengumuman</strong>
+            <p id="announcement-text"></p>
+        </div>
 
-<!-- Panduan Penggunaan -->
-<section class="container" id="penggunaan">
-    <h2>🚀 Cara Penggunaan</h2>
-    <div class="card">
-        <ol>
-            <li>Sambungkan HP ke WiFi kampus lewat pengaturan WiFi seperti biasa.</li>
-            <li>Buka Coneckin, ketuk <strong>Tambah Akun</strong>, lalu isi nama akun, username, dan password. Alamat portal sudah terisi untuk kampus ini.</li>
-            <li>Ketuk <strong>LOGIN WIFI</strong>. Aplikasi masuk ke portal di latar belakang.</li>
-            <li>Saat pindah ruangan, cukup buka Coneckin dan ketuk <strong>LOGIN WIFI</strong> lagi. Satu akun berlaku untuk semua ruangan yang memakai portal yang sama.</li>
-        </ol>
-    </div>
-</section>
+        <section class="hero">
+            <div class="badges">
+                <span id="version-badge" class="badge">Memuat versi terbaru...</span>
+                <span id="api-status-badge" class="badge muted-badge">Memeriksa server...</span>
+            </div>
+            <h1>Login WiFi Kampus dengan Satu Ketukan</h1>
+            <p class="lead">
+                Simpan username dan password sekali secara terenkripsi di HP Anda, lalu berpindah ruangan
+                tanpa harus mengetik ulang pada halaman captive portal.
+            </p>
+            <div class="actions">
+                <a id="download-btn" class="btn primary" href="https://github.com/coneckin/coneckin/releases/latest/download/coneckin.apk">
+                    Download APK
+                </a>
+                <a id="releases-btn" class="btn secondary" href="https://github.com/coneckin/coneckin/releases" target="_blank" rel="noopener noreferrer">
+                    Semua Rilis
+                </a>
+                <a class="btn ghost" href="https://github.com/coneckin/coneckin" target="_blank" rel="noopener noreferrer">
+                    Kode Sumber
+                </a>
+            </div>
+            <p id="compat-note" class="muted small">
+                Membutuhkan Android 10 (API 29) atau lebih baru &middot; Sumber terbuka (GNU GPL v3).
+            </p>
+        </section>
 
-<!-- Tips -->
-<section class="container" id="tips">
-    <h2>💡 Tips</h2>
-    <div class="card highlight">
-        <strong>Akses lebih cepat</strong>
-        <p>Tarik panel atas HP, ketuk ikon pensil, lalu seret tile <strong>Login WiFi</strong> ke panel. Satu ketukan membuka Coneckin dan langsung login.</p>
-    </div>
-</section>
+        <section id="portal" class="section">
+            <div class="section-head">
+                <div>
+                    <h2>Direktori Portal Kampus</h2>
+                    <p class="muted">Daftar alamat portal terverifikasi yang otomatis tersedia pada menu Pilih Kampus di aplikasi.</p>
+                </div>
+                <div class="search-wrap">
+                    <label for="portal-search" class="sr-only">Cari nama kampus atau alamat portal</label>
+                    <input id="portal-search" type="search" placeholder="Cari kampus atau host..." autocomplete="off">
+                </div>
+            </div>
+            <div id="portal-list" class="portal-grid" aria-live="polite">
+                <div class="card muted">Memuat daftar portal kampus...</div>
+            </div>
+            <p id="portal-meta" class="muted small"></p>
+        </section>
 
-<!-- Troubleshooting -->
-<section class="container" id="troubleshoot">
-    <h2>🔧 Jika Login Otomatis Gagal</h2>
-    <div class="card">
-        <ul>
-            <li>Periksa username dan password pada akun yang tersimpan.</li>
-            <li>Ketuk <strong>Buka halaman portal</strong> untuk login manual, misalnya jika portal meminta langkah tambahan.</li>
-            <li>Jika HP bertanya soal WiFi tanpa internet, pilih <strong>Tetap terhubung</strong>.</li>
-        </ul>
-    </div>
-</section>
+        <section id="instalasi" class="section">
+            <h2>Cara Instalasi</h2>
+            <ol class="steps">
+                <li>Unduh berkas <code>coneckin.apk</code> melalui tombol <strong>Download APK</strong> di atas.</li>
+                <li>Buka berkas APK yang telah diunduh. Jika diminta sistem Android, aktifkan izin <em>Install dari sumber tidak dikenal</em> untuk peramban atau pengelola berkas Anda.</li>
+                <li>Jika muncul peringatan Google Play Protect, pilih <em>Install saja</em> karena aplikasi ini dibagikan langsung melalui GitHub Releases di luar Play Store.</li>
+                <li>Ketuk <strong>Install</strong>, tunggu hingga selesai, lalu buka aplikasi <strong>Coneckin</strong>.</li>
+            </ol>
+        </section>
 
-<!-- Keamanan -->
-<section class="container" id="keamanan">
-    <h2>🔒 Keamanan &amp; Privasi</h2>
-    <div class="card">
-        <ul>
-            <li>Username dan password disimpan terenkripsi di HP Anda dan <strong>tidak dikirim ke server mana pun</strong>.</li>
-            <li>Data hanya dikirim ke halaman login portal yang sudah Anda daftarkan.</li>
-            <li>Tidak ada sambungan otomatis. Login berjalan hanya saat Anda mengetuk tombol.</li>
-            <li>Anda bisa mengunci tombol login dengan PIN, pola, atau sidik jari lewat saklar di aplikasi.</li>
-            <li>Coneckin hanya dipakai untuk akun milik Anda sendiri.</li>
-        </ul>
-    </div>
-</section>
+        <section id="penggunaan" class="section">
+            <h2>Cara Penggunaan</h2>
+            <ol class="steps">
+                <li>Sambungkan HP ke jaringan WiFi kampus melalui pengaturan WiFi Android seperti biasa.</li>
+                <li>Buka <strong>Coneckin</strong>, ketuk <strong>Tambah</strong>, pilih kampus dari daftar (atau isi alamat portal secara manual), lalu masukkan nama akun, username, dan password.</li>
+                <li>Ketuk tombol <strong>Login WiFi</strong>. Aplikasi memeriksa koneksi dan masuk ke halaman portal di latar belakang secara otomatis.</li>
+                <li>Saat berpindah ruangan atau titik akses, cukup ketuk <strong>Login WiFi</strong> kembali. Satu akun dapat menyimpan lebih dari satu alamat portal.</li>
+                <li>Jika kata sandi atau alamat portal berubah, ketuk ikon <strong>Ubah (pensil)</strong> pada kartu akun untuk memperbarui data tanpa perlu menghapus akun.</li>
+            </ol>
 
-<!-- Footer -->
-<footer class="container">
-    <p class="muted">
-        <a href="https://github.com/coneckin/coneckin">Kode Sumber</a> · Dibuat untuk mahasiswa ULBI
-    </p>
-</footer>
+            <div class="card highlight">
+                <strong>Akses Lebih Cepat dengan Quick Settings Tile</strong>
+                <p>
+                    Tarik panel notifikasi atas HP Android Anda, ketuk ikon pensil (edit), lalu seret tile
+                    <strong>Login WiFi</strong> ke panel utama. Satu ketukan akan membuka Coneckin dan langsung menjalankan login.
+                </p>
+            </div>
+        </section>
 
-<script type="module" src="js/main.js"></script>
+        <section id="kendala" class="section">
+            <h2>Jika Login Otomatis Gagal</h2>
+            <ul class="bullet-list">
+                <li>Periksa kembali username dan password pada akun tersimpan melalui tombol <strong>Ubah akun</strong>.</li>
+                <li>Ketuk tombol <strong>Buka halaman portal</strong> untuk menyelesaikan login secara manual di WebView bila portal meminta CAPTCHA atau langkah tambahan.</li>
+                <li>Jika Android menampilkan notifikasi WiFi tanpa akses internet, pilih <strong>Tetap terhubung</strong> agar proses login dapat berjalan di jaringan WiFi tersebut.</li>
+            </ul>
+        </section>
+
+        <section id="keamanan" class="section">
+            <h2>Keamanan dan Privasi</h2>
+            <ul class="bullet-list">
+                <li><strong>Enkripsi Lokal Penuh:</strong> Username dan password disimpan hanya di HP Anda dalam format JSON terenkripsi <strong>AES-256 GCM</strong> dengan kunci <code>coneckin_master_key</code> pada Android Keystore, dan tidak pernah dikirim ke server Coneckin.</li>
+                <li><strong>Verifikasi Host Ketat:</strong> Kredensial hanya diisi otomatis apabila host halaman login sama persis dengan alamat portal yang sudah Anda daftarkan.</li>
+                <li><strong>Tanpa Pencadangan Cloud:</strong> Cloud backup, transfer antar perangkat, serta akses berkas lokal pada WebView dinonaktifkan secara eksplisit.</li>
+                <li><strong>Laporan Masalah Opsional:</strong> Fitur kirim laporan bawaannya mati. Jika Anda mengaktifkannya, data yang dikirim melalui HTTPS hanya berupa alamat portal, kode kesalahan baku, versi aplikasi, versi Android, dan merek perangkat (tanpa username/password) dan otomatis terhapus setelah 90 hari.</li>
+                <li><strong>Kunci Biometrik / PIN:</strong> Anda dapat mengaktifkan verifikasi PIN, pola, atau sidik jari sebelum tombol login dijalankan melalui menu Pengaturan.</li>
+                <li>Gunakan Coneckin hanya untuk akun milik Anda sendiri dan pada jaringan yang Anda percayai.</li>
+            </ul>
+        </section>
+
+        <section id="repositori" class="section">
+            <h2>Ekosistem Proyek Coneckin</h2>
+            <div class="repo-grid">
+                <a class="card repo-card" href="https://github.com/coneckin/coneckin" target="_blank" rel="noopener noreferrer">
+                    <strong>coneckin</strong>
+                    <span class="muted small">Aplikasi Android (Kotlin, Jetpack Compose) &amp; API Server (Node.js, Express, MongoDB)</span>
+                </a>
+                <a class="card repo-card" href="https://github.com/coneckin/coneckin.github.io" target="_blank" rel="noopener noreferrer">
+                    <strong>coneckin.github.io</strong>
+                    <span class="muted small">Landing page panduan &amp; tautan rilis berbasis konvensi Croot.js</span>
+                </a>
+                <a class="card repo-card" href="https://github.com/coneckin/laporan" target="_blank" rel="noopener noreferrer">
+                    <strong>laporan</strong>
+                    <span class="muted small">Laporan Proyek 2 berbasis LaTeX dengan auto-release PDF</span>
+                </a>
+                <a class="card repo-card" href="https://github.com/coneckin/presentasi" target="_blank" rel="noopener noreferrer">
+                    <strong>presentasi</strong>
+                    <span class="muted small">Materi presentasi Proyek 2 (Crootss.if.co.id)</span>
+                </a>
+                <a class="card repo-card" href="https://github.com/coneckin/jurnal" target="_blank" rel="noopener noreferrer">
+                    <strong>jurnal</strong>
+                    <span class="muted small">Artikel jurnal Proyek 2 berbasis LaTeX</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p class="muted small">Coneckin &middot; D4 Teknik Informatika ULBI &middot; Lisensi GNU GPL v3</p>
+        </div>
+    </footer>
+
+    <script type="module" src="./js/croot.js"></script>
 </body>
 </html>
