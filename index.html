@@ -15,6 +15,7 @@
                 <span>Coneckin</span>
             </a>
             <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="#keunggulan">Keunggulan</a>
                 <a href="#portal">Portal</a>
                 <a href="#instalasi">Instalasi</a>
                 <a href="#penggunaan">Panduan</a>
@@ -37,14 +38,15 @@
                 <span id="version-badge" class="badge">Memuat versi terbaru...</span>
                 <span id="api-status-badge" class="badge muted-badge">Memeriksa server...</span>
             </div>
-            <h1>Login WiFi Kampus dengan Satu Ketukan</h1>
+            <h1>Masuk WiFi Kampus Cukup Sekali Ketuk</h1>
             <p class="lead">
-                Simpan username dan password sekali secara terenkripsi di HP Anda, lalu berpindah ruangan
-                tanpa harus mengetik ulang pada halaman captive portal.
+                Pindah kelas atau sinyal sempat terputus? Tak perlu lagi membuka browser dan mengetik ulang
+                username serta password berulang kali. Simpan sekali di brankas terenkripsi HP Anda,
+                lalu sambungkan WiFi kampus hanya dengan satu ketukan.
             </p>
             <div class="actions">
                 <a id="download-btn" class="btn primary" href="https://github.com/coneckin/coneckin/releases/latest/download/coneckin.apk">
-                    Download APK
+                    Download APK (~2,25 MB)
                 </a>
                 <a id="releases-btn" class="btn secondary" href="https://github.com/coneckin/coneckin/releases" target="_blank" rel="noopener noreferrer">
                     Semua Rilis
@@ -54,7 +56,33 @@
                 </a>
             </div>
             <p id="compat-note" class="muted small">
-                Membutuhkan Android 10 (API 29) atau lebih baru &middot; Sumber terbuka (GNU GPL v3).
+                Android 10 (API 29) ke atas &middot; Ukuran ringkas ~2,25 MB &middot; Gratis &amp; sumber terbuka (GNU GPL v3).
+            </p>
+        </section>
+
+        <section id="keunggulan" class="section">
+            <h2>Kenapa Pakai Coneckin?</h2>
+            <p class="muted">Dirancang untuk mahasiswa dan dosen agar urusan WiFi kampus beres dalam hitungan detik, tanpa mengorbankan privasi.</p>
+            <div class="promo-grid">
+                <article class="card promo-card">
+                    <h3>Sekali Ketuk Langsung Online</h3>
+                    <p>Cukup simpan akun WiFi sekali. Setelahnya, sambungkan internet lewat satu tombol di aplikasi atau langsung dari panel tarik atas HP (<em>Quick Settings</em>).</p>
+                </article>
+                <article class="card promo-card">
+                    <h3>Seaman Brankas di HP Sendiri</h3>
+                    <p>Password hanya disimpan terenkripsi di perangkat Anda sendiri, tidak pernah dikirim ke server atau cloud mana pun, dan hanya diteruskan ke WiFi kampus.</p>
+                </article>
+                <article class="card promo-card">
+                    <h3>Kunci Ganda &amp; Siap Pindah HP</h3>
+                    <p>Lindungi akses akun dengan sidik jari, kunci layar HP, atau PIN rahasia (jeda otomatis jika salah 5 kali, plus pemulihan aman jika lupa). Mendukung ekspor/impor cadangan tanpa duplikat.</p>
+                </article>
+                <article class="card promo-card">
+                    <h3>Super Ringan &amp; Bantu Perbaikan</h3>
+                    <p>Ukuran hanya ~2,25 MB (lebih kecil dari satu foto). Tersedia fitur opsional <em>Bantu perbaiki aplikasi</em> untuk melapor kendala halaman login tanpa data pribadi.</p>
+                </article>
+            </div>
+            <p class="promo-quote">
+                Masuk WiFi kampus tidak perlu ribet mengetik berulang kali &mdash; sekali simpan, sekali ketuk langsung online.
             </p>
         </section>
 
@@ -120,7 +148,7 @@
                 <li><strong>Verifikasi Host Ketat:</strong> Kredensial hanya diisi otomatis apabila host halaman login sama persis dengan alamat portal yang sudah Anda daftarkan.</li>
                 <li><strong>Tanpa Pencadangan Cloud:</strong> Cloud backup, transfer antar perangkat, serta akses berkas lokal pada WebView dinonaktifkan secara eksplisit.</li>
                 <li><strong>Laporan Masalah Opsional:</strong> Fitur kirim laporan bawaannya mati. Jika Anda mengaktifkannya, data yang dikirim melalui HTTPS hanya berupa alamat portal, kode kesalahan baku, versi aplikasi, versi Android, dan merek perangkat (tanpa username/password) dan otomatis terhapus setelah 90 hari.</li>
-                <li><strong>Kunci Biometrik / PIN:</strong> Anda dapat mengaktifkan verifikasi PIN, pola, atau sidik jari sebelum tombol login dijalankan melalui menu Pengaturan.</li>
+                <li><strong>Kunci PIN &amp; Biometrik:</strong> Anda dapat mengaktifkan kunci PIN (dengan jeda otomatis 30 detik setelah 5 kali salah percobaan dan fitur <em>Lupa PIN</em>) maupun verifikasi sidik jari/kunci layar per sesi sebelum membuka fitur sensitif atau login.</li>
                 <li>Gunakan Coneckin hanya untuk akun milik Anda sendiri dan pada jaringan yang Anda percayai.</li>
             </ul>
         </section>
