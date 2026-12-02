@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel — Coneckin</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./" title="Kembali ke halaman utama Coneckin">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Coneckin</span>
+        <span class="brand-tag">Admin</span>
+      </a>
+      <nav class="topbar-actions" aria-label="Navigasi admin">
+        <span id="health-pill" class="pill pill-muted">Memeriksa server...</span>
+        <a class="btn btn-ghost btn-sm" href="./">Landing Page</a>
+        <button id="btn-theme" class="btn btn-outline btn-sm" type="button">Tema Terang</button>
+        <button id="btn-logout" class="btn btn-danger-outline btn-sm hidden" type="button">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Panel Login Admin -->
+    <section id="auth-section" class="auth-wrap">
+      <div class="card auth-card">
+        <span class="pill pill-blue">Otorisasi Bearer Token</span>
+        <h1>Dashboard Web Admin</h1>
+        <p class="muted">
+          Kelola direktori portal kampus, pengumuman rilis aplikasi, dan moderasi laporan gangguan anonim pada basis data <code>coneckin_db</code>.
+        </p>
+
+        <form id="auth-form" class="stack-md" novalidate>
+          <div class="field">
+            <label for="input-api-base">Endpoint Server API</label>
+            <input
+              id="input-api-base"
+              type="url"
+              autocomplete="url"
+              placeholder="https://panlink.alwaysdata.net"
+              required
+            >
+            <small class="hint">Bawaan produksi Alwaysdata. Dapat diarahkan ke <code>http://localhost:3000</code> untuk uji lokal.</small>
+          </div>
+
+          <div class="field">
+            <label for="input-admin-token">ADMIN_TOKEN</label>
+            <div class="input-row">
+              <input
+                id="input-admin-token"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Masukkan token admin server..."
+                required
+              >
+              <button id="btn-toggle-token" class="btn btn-outline btn-sm" type="button">Lihat</button>
+            </div>
+            <small class="hint">Token hanya disimpan di <code>sessionStorage</code> selama tab ini terbuka dan diverifikasi menggunakan SHA-256 waktu-konstan di server.</small>
+          </div>
+
+          <p id="auth-error" class="alert alert-error hidden" role="alert"></p>
+
+          <button id="btn-login" class="btn btn-primary" type="submit">Masuk ke Dashboard</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Panel Utama Dashboard -->
+    <section id="dashboard-section" class="hidden stack-lg">
+      <div class="dashboard-head">
+        <div>
+          <h1>Panel Kontrol Ekosistem Coneckin</h1>
+          <p id="active-api-label" class="muted"></p>
+        </div>
+        <div class="head-actions">
+          <button id="btn-refresh-all" class="btn btn-outline" type="button">Muat Ulang Data</button>
+        </div>
+      </div>
+
+      <!-- Ringkasan KPI -->
+      <div class="kpi-grid">
+        <article class="card kpi-card">
+          <span class="kpi-label">Portal Kampus</span>
+          <strong id="kpi-portals" class="kpi-value">-</strong>
+          <span id="kpi-portals-sub" class="kpi-sub muted">Memuat...</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Rilis &amp; Versi Minimum</span>
+          <strong id="kpi-version" class="kpi-value">-</strong>
+          <span id="kpi-version-sub" class="kpi-sub muted">Memuat...</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Total Laporan Anonim</span>
+          <strong id="kpi-reports" class="kpi-value">-</strong>
+          <span id="kpi-reports-sub" class="kpi-sub muted">Retensi otomatis 90 hari</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Status Server &amp; DB</span>
+          <strong id="kpi-health" class="kpi-value">-</strong>
+          <span id="kpi-health-sub" class="kpi-sub muted">Memeriksa...</span>
+        </article>
+      </div>
+
+      <!-- Navigasi Tab -->
+      <div class="tabs" role="tablist" aria-label="Menu pengelolaan admin">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="portals">
+          Direktori Portal
+        </button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="config">
+          Konfigurasi &amp; Pengumuman
+        </button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="reports">
+          Laporan Gangguan
+        </button>
+      </div>
+
+      <!-- TAB 1: PORTAL KAMPUS -->
+      <section id="panel-portals" class="tab-panel stack-md" role="tabpanel">
+        <div class="card">
+          <h2>Tambah Portal Kampus Baru</h2>
+          <form id="portal-create-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="portal-name">Nama Kampus</label>
+              <input id="portal-name" type="text" maxlength="60" placeholder="Contoh: ULBI Bandung" required>
+            </div>
+            <div class="field">
+              <label for="portal-host">Host Captive Portal</label>
+              <input id="portal-host" type="text" maxlength="253" placeholder="Contoh: ypbpi.hotspot" required>
+            </div>
+            <div class="field field-check">
+              <label class="checkbox-label">
+                <input id="portal-verified" type="checkbox" checked>
+                <span>Langsung terverifikasi (tampil di aplikasi &amp; landing page)</span>
+              </label>
+            </div>
+            <div class="field field-submit">
+              <button id="btn-create-portal" class="btn btn-primary" type="submit">Tambah Portal</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card stack-md">
+          <div class="card-head">
+            <div>
+              <h2>Daftar Portal Terdaftar</h2>
+              <p id="portal-count-info" class="muted small">Memuat daftar portal...</p>
+            </div>
+            <input
+              id="portal-search"
+              class="search-input"
+              type="search"
+              placeholder="Cari nama kampus atau host..."
+              aria-label="Cari portal"
+            >
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nama Kampus</th>
+                  <th>Host Portal</th>
+                  <th>Status</th>
+                  <th>Dibuat</th>
+                  <th class="col-actions">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="portals-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: KONFIGURASI & PENGUMUMAN -->
+      <section id="panel-config" class="tab-panel hidden stack-md" role="tabpanel">
+        <div class="two-col">
+          <div class="card stack-md">
+            <h2>Pengaturan Rilis &amp; Pengumuman</h2>
+            <form id="config-form" class="stack-md" novalidate>
+              <div class="field">
+                <label for="config-min-code">Versi Minimum Didukung (<code>minSupportedCode</code>)</label>
+                <input id="config-min-code" type="number" min="0" max="1000000" step="1" value="0" required>
+                <small class="hint">Aplikasi dengan <code>versionCode</code> lebih rendah dari nilai ini akan menampilkan banner wajib perbarui. Isi <code>0</code> untuk menonaktifkan batas minimum.</small>
+              </div>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="config-message">Pesan Pengumuman Banner</label>
+                  <span id="config-char-count" class="muted small">0 / 500</span>
+                </div>
+                <textarea
+                  id="config-message"
+                  rows="4"
+                  maxlength="500"
+                  placeholder="Kosongkan jika tidak ada pengumuman aktif..."
+                ></textarea>
+              </div>
+
+              <div class="row-actions">
+                <button id="btn-save-config" class="btn btn-primary" type="submit">Simpan Konfigurasi</button>
+                <button id="btn-clear-message" class="btn btn-outline" type="button">Kosongkan Pesan</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card stack-md">
+            <h2>Informasi Rilis GitHub &amp; Pratinjau</h2>
+            <dl class="meta-list">
+              <div>
+                <dt>Versi Terbaru (GitHub)</dt>
+                <dd id="cfg-latest-version">-</dd>
+              </div>
+              <div>
+                <dt>Kode Versi Terbaru</dt>
+                <dd id="cfg-latest-code">-</dd>
+              </div>
+              <div>
+                <dt>Tautan Unduhan APK</dt>
+                <dd><a id="cfg-download-url" href="#" target="_blank" rel="noopener noreferrer">-</a></dd>
+              </div>
+            </dl>
+
+            <div class="preview-box">
+              <span class="preview-title">Pratinjau Banner di Aplikasi</span>
+              <p id="cfg-banner-preview" class="preview-body muted">Tidak ada pengumuman aktif.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LAPORAN GANGGUAN -->
+      <section id="panel-reports" class="tab-panel hidden stack-md" role="tabpanel">
+        <div class="two-col">
+          <div class="card stack-sm">
+            <h2>Distribusi per Kode Kesalahan</h2>
+            <div id="summary-by-code" class="bar-list"></div>
+          </div>
+          <div class="card stack-sm">
+            <h2>Distribusi per Host Portal</h2>
+            <div id="summary-by-host" class="bar-list"></div>
+          </div>
+        </div>
+
+        <div class="card stack-md">
+          <div class="card-head">
+            <div>
+              <h2>Log Laporan Anonim</h2>
+              <p id="report-count-info" class="muted small">Memuat laporan...</p>
+            </div>
+          </div>
+
+          <form id="report-filter-form" class="filter-bar" novalidate>
+            <input id="filter-host" type="text" placeholder="Filter host (mis. ypbpi.hotspot)">
+            <select id="filter-code" aria-label="Filter kode kesalahan">
+              <option value="">Semua kode kesalahan</option>
+            </select>
+            <select id="filter-limit" aria-label="Batas jumlah laporan">
+              <option value="25">25 terbaru</option>
+              <option value="50" selected>50 terbaru</option>
+              <option value="100">100 terbaru</option>
+              <option value="200">200 terbaru</option>
+            </select>
+            <button class="btn btn-primary btn-sm" type="submit">Terapkan Filter</button>
+            <button id="btn-reset-filter" class="btn btn-outline btn-sm" type="button">Reset</button>
+          </form>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Host Portal</th>
+                  <th>Kode</th>
+                  <th>Versi App</th>
+                  <th>Android SDK</th>
+                  <th>Perangkat</th>
+                  <th class="col-actions">Moderasi</th>
+                </tr>
+              </thead>
+              <tbody id="reports-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Modal Edit Portal -->
+  <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="card modal-card stack-md">
+      <div class="card-head">
+        <h2 id="edit-modal-title">Ubah Portal Kampus</h2>
+        <button id="btn-close-modal" class="btn btn-ghost btn-sm" type="button" aria-label="Tutup">Tutup</button>
+      </div>
+      <form id="portal-edit-form" class="stack-md" novalidate>
+        <div class="field">
+          <label for="edit-portal-host">Host Portal (kunci unik)</label>
+          <input id="edit-portal-host" type="text" disabled>
+        </div>
+        <div class="field">
+          <label for="edit-portal-name">Nama Kampus</label>
+          <input id="edit-portal-name" type="text" maxlength="60" required>
+        </div>
+        <label class="checkbox-label">
+          <input id="edit-portal-verified" type="checkbox">
+          <span>Terverifikasi (tampil di aplikasi &amp; landing page)</span>
+        </label>
+        <div class="row-actions">
+          <button id="btn-save-portal-edit" class="btn btn-primary" type="submit">Simpan Perubahan</button>
+          <button id="btn-cancel-modal" class="btn btn-outline" type="button">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="js/admin-croot.js"></script>
+</body>
+</html>
