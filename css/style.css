@@ -442,6 +442,72 @@ code {
   font-weight: 600;
 }
 
+/* URL tutorial box */
+.guide-box {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.guide-box h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.guide-figure {
+  margin: 14px 0;
+}
+
+.guide-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.guide-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.example-card {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.example-card.ok {
+  border-left: 4px solid var(--ok-text);
+}
+
+.example-card.warn {
+  border-left: 4px solid var(--warn-text);
+}
+
+.example-card strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.example-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.92rem;
+}
+
 .repo-card {
   display: flex;
   flex-direction: column;

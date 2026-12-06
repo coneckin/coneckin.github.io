@@ -46,7 +46,7 @@
             </p>
             <div class="actions">
                 <a id="download-btn" class="btn primary" href="https://github.com/coneckin/coneckin/releases/latest/download/coneckin.apk">
-                    Download APK (~2,25 MB)
+                    Download APK (~2,32 MB)
                 </a>
                 <a id="releases-btn" class="btn secondary" href="https://github.com/coneckin/coneckin/releases" target="_blank" rel="noopener noreferrer">
                     Semua Rilis
@@ -56,7 +56,7 @@
                 </a>
             </div>
             <p id="compat-note" class="muted small">
-                Android 10 (API 29) ke atas &middot; Ukuran ringkas ~2,25 MB &middot; Gratis &amp; sumber terbuka (GNU GPL v3).
+                Android 10 (API 29) ke atas &middot; Ukuran ringkas ~2,32 MB &middot; Gratis &amp; sumber terbuka (GNU GPL v3).
             </p>
         </section>
 
@@ -65,20 +65,20 @@
             <p class="muted">Dirancang untuk mahasiswa dan dosen agar urusan WiFi kampus beres dalam hitungan detik, tanpa mengorbankan privasi.</p>
             <div class="promo-grid">
                 <article class="card promo-card">
-                    <h3>Sekali Ketuk Langsung Online</h3>
-                    <p>Cukup simpan akun WiFi sekali. Setelahnya, sambungkan internet lewat satu tombol di aplikasi atau langsung dari panel tarik atas HP (<em>Quick Settings</em>).</p>
+                    <h3>Sekali Ketuk &amp; Notifikasi Cepat</h3>
+                    <p>Cukup simpan akun WiFi sekali. Sambungkan lewat satu tombol di aplikasi, panel tarik atas HP (<em>Quick Settings</em>), atau notifikasi otomatis opsional saat terhubung ke WiFi portal.</p>
                 </article>
                 <article class="card promo-card">
                     <h3>Seaman Brankas di HP Sendiri</h3>
                     <p>Password hanya disimpan terenkripsi di perangkat Anda sendiri, tidak pernah dikirim ke server atau cloud mana pun, dan hanya diteruskan ke WiFi kampus.</p>
                 </article>
                 <article class="card promo-card">
-                    <h3>Kunci Ganda &amp; Siap Pindah HP</h3>
-                    <p>Lindungi akses akun dengan sidik jari, kunci layar HP, atau PIN rahasia (jeda otomatis jika salah 5 kali, plus pemulihan aman jika lupa). Mendukung ekspor/impor cadangan tanpa duplikat.</p>
+                    <h3>Kunci Ganda &amp; Cadangan Terenkripsi</h3>
+                    <p>Lindungi akses akun dengan sidik jari atau PIN rahasia (jeda otomatis jika salah 5 kali, plus pemulihan aman jika lupa). Mendukung ekspor/impor cadangan terenkripsi AES-256 GCM tanpa duplikat.</p>
                 </article>
                 <article class="card promo-card">
-                    <h3>Super Ringan &amp; Bantu Perbaikan</h3>
-                    <p>Ukuran hanya ~2,25 MB (lebih kecil dari satu foto). Tersedia fitur opsional <em>Bantu perbaiki aplikasi</em> untuk melapor kendala halaman login tanpa data pribadi.</p>
+                    <h3>Super Ringan &amp; Update Langsung</h3>
+                    <p>Ukuran hanya ~2,32 MB (lebih kecil dari satu foto), mendukung pembaruan langsung di dalam aplikasi (<em>in-app update</em>) serta fitur opsional <em>Bantu perbaiki aplikasi</em> tanpa data pribadi.</p>
                 </article>
             </div>
             <p class="promo-quote">
@@ -90,7 +90,7 @@
             <div class="section-head">
                 <div>
                     <h2>Direktori Portal Kampus</h2>
-                    <p class="muted">Daftar alamat portal terverifikasi yang otomatis tersedia pada menu Pilih Kampus di aplikasi.</p>
+                    <p class="muted">Daftar alamat portal terverifikasi yang dapat dijadikan referensi saat mengisi alamat login WiFi di aplikasi.</p>
                 </div>
                 <div class="search-wrap">
                     <label for="portal-search" class="sr-only">Cari nama kampus atau alamat portal</label>
@@ -117,11 +117,45 @@
             <h2>Cara Penggunaan</h2>
             <ol class="steps">
                 <li>Sambungkan HP ke jaringan WiFi kampus melalui pengaturan WiFi Android seperti biasa.</li>
-                <li>Buka <strong>Coneckin</strong>, ketuk <strong>Tambah</strong>, pilih kampus dari daftar (atau isi alamat portal secara manual), lalu masukkan nama akun, username, dan password.</li>
+                <li>Buka <strong>Coneckin</strong>, ketuk <strong>Tambah</strong>, masukkan <strong>Alamat login WiFi</strong> (lihat <a href="#panduan-alamat">panduan cara mengambil alamatnya</a> di bawah), lalu isi nama akun, username, dan password.</li>
                 <li>Ketuk tombol <strong>Login WiFi</strong>. Aplikasi memeriksa koneksi dan masuk ke halaman portal di latar belakang secara otomatis.</li>
                 <li>Saat berpindah ruangan atau titik akses, cukup ketuk <strong>Login WiFi</strong> kembali. Satu akun dapat menyimpan lebih dari satu alamat portal.</li>
                 <li>Jika kata sandi atau alamat portal berubah, ketuk ikon <strong>Ubah (pensil)</strong> pada kartu akun untuk memperbarui data tanpa perlu menghapus akun.</li>
             </ol>
+
+            <div id="panduan-alamat" class="guide-box">
+                <h3>Cara Menemukan &amp; Memasukkan Alamat Login WiFi</h3>
+                <p class="muted">
+                    Anda tidak perlu memasukkan seluruh link panjang halaman login. Cukup ambil bagian
+                    <strong>nama domain atau alamat IP utama</strong> di antara <code>https://</code> dan tanda <code>/</code>.
+                </p>
+                <ol class="steps">
+                    <li>Sambungkan HP ke jaringan WiFi yang ingin digunakan.</li>
+                    <li>Saat halaman login WiFi terbuka di browser atau pop-up Android, ketuk bilah alamat (URL) di bagian atas.</li>
+                    <li>Blok lalu salin <strong>hanya bagian domain/IP utama</strong> seperti pada area yang ditandai gambar di bawah, kemudian tempel ke kolom <strong>Alamat login WiFi</strong> di menu <strong>Tambah Akun</strong>.</li>
+                </ol>
+                <figure class="guide-figure">
+                    <img class="guide-img" src="./images/contoh-alamat-portal.png" alt="Contoh URL browser https://portal.kampus.ac.id/wifi/set_krs... dengan bagian portal.kampus.ac.id diblok untuk ditempel ke kolom Alamat login WiFi">
+                    <figcaption>Contoh: dari tautan <code>https://portal.kampus.ac.id/wifi/set_krs...</code>, bagian yang diblok dan ditempel ke form cukup <code>portal.kampus.ac.id</code>.</figcaption>
+                </figure>
+                <div class="example-grid">
+                    <div class="example-card ok">
+                        <strong>Contoh isian yang benar</strong>
+                        <ul>
+                            <li><code>portal.kampus.ac.id</code></li>
+                            <li><code>login.hotspot.local</code></li>
+                            <li><code>192.168.10.1</code></li>
+                        </ul>
+                    </div>
+                    <div class="example-card warn">
+                        <strong>Jangan masukkan ini</strong>
+                        <ul>
+                            <li>Nama WiFi yang memakai spasi, misalnya <code>WiFi Kampus</code></li>
+                            <li>Tautan tanpa host atau teks sembarang yang tidak ada di bilah alamat</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
 
             <div class="card highlight">
                 <strong>Akses Lebih Cepat dengan Quick Settings Tile</strong>
@@ -146,7 +180,8 @@
             <ul class="bullet-list">
                 <li><strong>Enkripsi Lokal Penuh:</strong> Username dan password disimpan hanya di HP Anda dalam format JSON terenkripsi <strong>AES-256 GCM</strong> dengan kunci <code>coneckin_master_key</code> pada Android Keystore, dan tidak pernah dikirim ke server Coneckin.</li>
                 <li><strong>Verifikasi Host Ketat:</strong> Kredensial hanya diisi otomatis apabila host halaman login sama persis dengan alamat portal yang sudah Anda daftarkan.</li>
-                <li><strong>Tanpa Pencadangan Cloud:</strong> Cloud backup, transfer antar perangkat, serta akses berkas lokal pada WebView dinonaktifkan secara eksplisit.</li>
+                <li><strong>Cadangan Terenkripsi &amp; Tanpa Cloud:</strong> Cloud backup sistem dan akses berkas lokal WebView dinonaktifkan; saat berpindah perangkat, fitur ekspor mengamankan cadangan dengan enkripsi <strong>AES-256 GCM</strong> (PBKDF2WithHmacSHA256) memakai kata sandi pilihan Anda.</li>
+                <li><strong>Pembaruan Terverifikasi:</strong> Fitur <em>in-app update</em> mengunduh rilis hanya melalui HTTPS dan memverifikasi kecocokan paket, versi, serta tanda tangan digital APK sebelum memanggil pemasang sistem Android.</li>
                 <li><strong>Laporan Masalah Opsional:</strong> Fitur kirim laporan bawaannya mati. Jika Anda mengaktifkannya, data yang dikirim melalui HTTPS hanya berupa alamat portal, kode kesalahan baku, versi aplikasi, versi Android, dan merek perangkat (tanpa username/password) dan otomatis terhapus setelah 90 hari.</li>
                 <li><strong>Kunci PIN &amp; Biometrik:</strong> Anda dapat mengaktifkan kunci PIN (dengan jeda otomatis 30 detik setelah 5 kali salah percobaan dan fitur <em>Lupa PIN</em>) maupun verifikasi sidik jari/kunci layar per sesi sebelum membuka fitur sensitif atau login.</li>
                 <li>Gunakan Coneckin hanya untuk akun milik Anda sendiri dan pada jaringan yang Anda percayai.</li>
