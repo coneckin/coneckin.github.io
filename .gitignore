@@ -7,3 +7,10 @@ node_modules
 # Generated files
 .psci
 output
+
+# IDE & OS metadata
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
